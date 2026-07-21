@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Dashboard</title>
+    <style>
+      body {
+        background-color: #E8DCC8;
+        font-family: "Times New Roman", serif;
+        padding: 40px;
+        margin: 0;
+      }
+
+      #profile-card {
+        background-color: #f5efe6;
+        border-radius: 12px;
+        padding: 30px;
+        max-width: 400px;
+        margin-bottom: 30px;
+      }
+
+      #profile-card h1 {
+        color: #4A5240;
+        font-size: 2em;
+      }
+
+      #profile-card p {
+        color: #5C3D2E;
+        font-size: 1.1em;
+      }
+
+      #form-section {
+        max-width: 400px;
+        margin-bottom: 40px;
+      }
+
+      #form-section h2 {
+        color: #4A5240;
+      }
+
+      #activity-section {
+        max-width: 400px;
+      }
+
+      #activity-section h2 {
+        color: #4A5240;
+      }
+
+      input {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 1em;
+        box-sizing: border-box;
+      }
+
+      button {
+        background-color: #4A5240;
+        color: #E8DCC8;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1em;
+        cursor: pointer;
+        margin-bottom: 10px;
+      }
+
+      #error-msg {
+        color: red;
+        margin-top: 8px;
+        font-size: 0.95em;
+      }
+
+      ul {
+        padding-left: 20px;
+        color: #5C3D2E;
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Profile Card -->
+    <div id="profile-card">
+      <h1 id="display-name">Your Name</h1>
+      <p id="display-email">Your Email</p>
+      <p id="display-color">Favorite Color: </p>
+    </div>
+
+    <!-- Input Form -->
+    <div id="form-section">
+      <h2>Update Your Profile</h2>
+      <input type="text" id="name-input" placeholder="Enter your name" />
+      <input type="email" id="email-input" placeholder="Enter your email" />
+      <input type="text" id="color-input" placeholder="Enter your favorite color" />
+      <button onclick="updateProfile()">Update Profile</button>
+      <p id="error-msg"></p>
+    </div>
+
+    <!-- Activity Log Section -->
+    <div id="activity-section">
+      <h2>Activity Log</h2>
+      <input type="text" id="activity-input" placeholder="Enter an activity" />
+      <button onclick="addActivity()">Add Activity</button>
+      <div id="activity-list"></div>
+    </div>
+<!-- API Users Section -->
+    <div id="api-section" style="max-width: 600px; margin-top: 40px;">
+      <h2 style="color: #4A5240;">Featured Users</h2>
+      <button onclick="loadUsers()">Load Users</button>
+      <button onclick="clearUsers()">Clear</button>
+      <p id="loading-msg" style="color: #4A5240;"></p>
+      <p id="api-error-msg" style="color: red;"></p>
+      <div id="users-display"></div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
