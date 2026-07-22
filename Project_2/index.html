@@ -116,6 +116,23 @@
       <p id="api-error-msg" style="color: red;"></p>
       <div id="users-display"></div>
     </div>
+    <!-- API Items Section -->
+    <div id="items-section" style="max-width: 600px; margin-top: 40px;">
+      <h2 style="color: #4A5240;">API Items</h2>
+      <button onclick="loadItems()">Load Items</button>
+      <button onclick="clearItems()">Clear</button>
+      
+      <div style="margin-top: 20px;">
+        <h3 style="color: #4A5240;">Add New Item</h3>
+        <input type="text" id="item-name" placeholder="Item name" />
+        <input type="text" id="item-description" placeholder="Item description" />
+        <button onclick="addItem()">Add Item</button>
+      </div>
+
+      <p id="items-loading" style="color: #4A5240;"></p>
+      <p id="items-error" style="color: red;"></p>
+      <div id="items-display"></div>
+    </div>
     <script src="app.js"></script>
   </body>
 </html>

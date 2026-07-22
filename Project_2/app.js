@@ -144,3 +144,79 @@ function clearUsers() {
   document.getElementById("loading-msg").textContent = "";
   document.getElementById("api-error-msg").textContent = "";
 }
+// Load items from the live Express API
+async function loadItems() {
+  const loading = document.getElementById("items-loading");
+  const error = document.getElementById("items-error");
+  const display = document.getElementById("items-display");
+
+  loading.textContent = "Loading items...";
+  error.textContent = "";
+  display.innerHTML = "";
+
+  try {
+    const response = await fetch("https://practice11-7b1o.onrender.com/api/items");
+    const items = await response.json();
+
+    loading.textContent = "";
+
+    if (items.length === 0) {
+      display.textContent = "No items found.";
+      return;
+    }
+
+    display.innerHTML = items.map(item => `
+      <div style="background-color: #f5efe6; border-radius: 12px; padding: 16px; margin-bottom: 12px;">
+        <strong style="color: #4A5240;">${item.name}</strong>
+        <p style="color: #5C3D2E; margin: 4px 0;">${item.description}</p>
+      </div>
+    `).join("");
+
+  } catch (err) {
+    loading.textContent = "";
+    error.textContent = "Unable to load items. Please try again.";
+    console.error("Error:", err);
+  }
+}
+
+// Add a new item via POST to the live Express API
+async function addItem() {
+  const name = document.getElementById("item-name").value;
+  const description = document.getElementById("item-description").value;
+  const error = document.getElementById("items-error");
+  const loading = document.getElementById("items-loading");
+
+  if (!name || !description) {
+    error.textContent = "Please fill out both fields.";
+    return;
+  }
+
+  loading.textContent = "Adding item...";
+  error.textContent = "";
+
+  try {
+    const response = await fetch("https://practice11-7b1o.onrender.com/api/items", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, description })
+    });
+
+    const result = await response.json();
+    loading.textContent = result.message;
+
+    document.getElementById("item-name").value = "";
+    document.getElementById("item-description").value = "";
+
+  } catch (err) {
+    loading.textContent = "";
+    error.textContent = "Unable to add item. Please try again.";
+    console.error("Error:", err);
+  }
+}
+
+// Clear items display
+function clearItems() {
+  document.getElementById("items-display").innerHTML = "";
+  document.getElementById("items-loading").textContent = "";
+  document.getElementById("items-error").textContent = "";
+}
