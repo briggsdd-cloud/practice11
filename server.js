@@ -1,7 +1,8 @@
 // Import Express
 const express = require('express');
 const app = express();
-
+const cors = require('cors');
+app.use(cors());
 // Environment variable
 const greeting = process.env.GREETING || 'Welcome to my Dashboard API!';
 
